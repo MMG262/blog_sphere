@@ -1,0 +1,115 @@
+{% extends 'gestion_blog/base.html' %}
+{% load static %}
+{% block contentlink %}
+<title>Update or Delete</title>
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/pageUpdateOrDelete.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">   
+{% endblock %}
+{% block content %} 
+    <div class="couleur"> 
+        <div class="container ms-0 pt-4">
+            <div class="row">
+                <div class="col-md-3"></div>
+                <div class="col-md-7 mb-4">
+                    {% for article in articles|dictsortreversed:"publication_date" %}
+                    {% if article.author == request.user %}
+                    <div class="bloques mb-4">
+                        <div class="bloque">
+                            <div class="ligne1">
+                                <div class="colonne1">
+                                    <h2><i class="fas fa-user"></i> {{article.author}}</h2>   
+                                </div>
+                                <div class="colonne2">
+                                    <a href="{% url 'update' pk=article.pk %}"><i class="fas fa-edit"></i> To Modify</a>
+                                    <a href="{% url 'delete' pk=article.pk %}"><i class="fas fa-trash-alt"></i> Delete</a>    
+                                </div>
+                            </div>
+                            <div class="ligne2">
+                                <div class="colonne1">
+                                    <h5>{{article.title}}</h5>
+                                    <p>{{article.content}}</p>
+                                </div>
+                            </div> 
+                            <div class="ligne3">
+                                <div>
+                                {% if article.Image_Or_Video %}
+                                    {% if ".mp4" in article.Image_Or_Video.url  %}
+                                        <video width="300px" height="300px" controls>
+                                            <source src="{{ article.Image_Or_Video.url }}" type="video/mp4">
+                                        </video>
+                                    {% else %}
+                                        <img width="400px" height="300px" src="{{article.Image_Or_Video.url}}" alt="Featured Image">    
+                                    {% endif %}
+                                {% endif %}
+                                </div>
+                            </div>   
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div> 
+                <div class="col-md-2"></div>            
+            </div>
+        </div>
+    </div>
+{% endblock %}
+    
+    
+        <!-- <div class="couleur">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12 ">
+                        
+                            <div class="bloque">
+                                <div class="ligne1">
+                                    <div class="colonne1">
+                                        {% for articles in aticle %}
+                                        {% if article.author == request.user%}
+                                        <p><i class="fas fa-user"></i> {{article.author}}</p>
+                                    </div>
+                                    <div class="colonne2">
+                                        <a href="{% url 'update' pk=article.pk %}">Modifier</a>
+                                        <a href="{% url 'delete' pk=article.pk %}">Supprimer</a>    
+                                    </div>
+                                </div>
+                                <div class="ligne2">
+                                    <div class="colonne1">
+                                        <h5>{{article.title}}</h5>
+                                    </div>
+                                </div> 
+                                <div class="ligne3">
+                                    {% if article.featured_image %}
+                                    <img width="400px" height="300px" src="{{article.featured_image.url}}" alt="Featured Image">
+                                    {% endif %}
+                                    {% if article.featured_video %}
+                                    <video width="300px" height="300px" controls>
+                                        <source src="{{ article.featured_video.url }}">
+                                    </video>
+                                    {% endif %}
+                                </div>   
+                            </div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>    
+        </div> -->
+
+                      <!-- {% for article in articles %}
+            {% if article.author == request.user %}
+                {{ article.title }}
+                {% load static %}
+                {% if article.featured_image %}
+                <img width="300px" height="300px" src="{{article.featured_image.url}}" alt="Featured Image">
+                {% endif %}
+                {% if article.featured_video %}
+                <video width="300px" height="300px" controls>
+                    <source src="{{ article.featured_video.url }}">
+                    Votre navigateur ne supporte pas la balise vidéo.
+                </video>
+                {% endif %}
+                <a href="{% url 'update' pk=article.pk %}">Modifier</a>
+                <a href="{% url 'delete' pk=article.pk %}">Supprimer</a>
+                {% endif %}
+            {% endfor %}

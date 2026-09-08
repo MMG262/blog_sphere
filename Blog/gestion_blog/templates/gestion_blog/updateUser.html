@@ -1,0 +1,30 @@
+<!-- updateArticle.html -->
+{% extends 'gestion_blog/base.html' %}
+    {% load static %}
+    {% block contentlink %}
+    <title>Update User</title>
+    <link rel="stylesheet" href="{% static 'css/updateUser.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">   
+    {% endblock %}
+
+
+{% block content %}
+      <div class="formulaire ">
+        <div class="formulaire-content my-4">
+            <div>
+                <h1 class="mb-2">Update User</h1>
+            </div>
+            <div>
+            <form method="post">
+              {% csrf_token %}
+              {{ form.as_p }} 
+              <div class="annuler">
+                <button type="submit">Save</button>
+                <a href="{% url 'homeUser' %}">Cancel</a>
+              </div>       
+            </form>
+          </div>  
+        </div>
+      </div>
+      {% endblock %}

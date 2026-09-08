@@ -1,0 +1,75 @@
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1090CB;
+}
+
+.formulaire{
+    display: flex;
+    justify-content: center;
+
+}
+
+.formulaire-content{
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    border-radius: 20px;
+    border: solid 1px;
+    background: rgb(236, 237, 228);
+    box-shadow: 0px 2px 6px 1px;
+}
+
+.formulaire-content h1{
+    color: #1090CB;
+}
+
+.style-commentaire{
+    width: 400px;
+    display: flex;
+    height: 35px;
+    font-size: 15px;
+}
+
+.formulaire-content button{
+    font-size: 20px;
+    border-radius: 10px;
+    border: solid 1px ;
+    padding: 7px;
+}
+
+.formulaire-content button:hover{
+   background-color: #1090CB;
+   color: white;
+}
+
+.annuler{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.annuler a{
+    text-decoration: none;
+    color: #1090CB;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.annuler a:hover{
+    color: white;
+    background-color: red;
+    padding: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.annuler button{
+    padding: 4px 13px 4px 13px;
+}

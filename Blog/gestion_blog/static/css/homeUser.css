@@ -1,0 +1,227 @@
+
+.containers{
+    background-color: rgb(236, 237, 228);
+}
+
+.home{
+    color: #1090CB;
+    font-weight: bold;
+}
+
+.partie1{
+    background-color: white;
+    border-radius: 30px;
+    border-top-right-radius: 0px;
+    box-shadow: 0px 2px 6px 0px;
+}
+
+.partie1 .column1{
+    background-color:  #1090CB;
+    text-align: center;
+    padding-bottom: 5px;
+    color: white;
+    border-top-left-radius: 30px;
+}
+
+.partie1 .column2 h6{
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.partie1 .column2 p{
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.partie1 .column2 a{
+    text-decoration: none;
+    display: flex;
+    justify-content: right;
+    margin-right: 10px;
+    font-size: 13px;
+}
+
+.partie1 .column2 a:hover{
+    color: black;
+}
+
+.partie1 .column3 h6{
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.partie1 .column3 p{
+    font-size: 13px;
+}
+
+.partie1 .column3 p a{
+    text-decoration: none;
+    margin-right: 10px;
+    font-size: 13px;
+}
+
+.partie1 .column3 p a:hover{
+    color: black;
+}
+
+.partie2{
+    background-color: white;
+    box-shadow: 0px 2px 6px 1px;
+    border-radius: 0px 0px 25px 25px;
+}
+
+.partie2 .ligne{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.partie2 .ligne1{
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.consulter{
+    display: flex;
+    justify-content: space-between ;
+    align-items: center;
+}
+
+.consulter a{
+    text-decoration: none;
+    font-size: 17px;
+    color: #1090CB;
+}
+
+.consulter a:hover{
+    color: #1090CB;
+    font-weight: bold;
+}
+
+.partie2 .ligneimage{
+    display: flex;
+    justify-content: center;
+}
+
+.ligneimage img{
+    border-radius: 20px;
+}
+
+/* .commentsend{
+    display: flex;
+    flex-direction: row-reverse;
+} */
+
+.commentsend button{
+    padding: 5px;
+    border-radius: 10px;
+    width: 100px;
+    font-size: 20px;
+    border: 1px solid #1090CB;
+    color: white;
+    background-color: #1090CB;
+    margin-top: -7px;
+    /* margin-right: 49px; */
+    height: 42px;
+}
+
+.bouton{
+    display: flex;
+    justify-content: right;
+    margin-top: 0px;
+}
+
+
+.commentsend button:hover{
+    background-color: #0279b0;
+    border: solid 1px #1090CB;
+    color: white;
+}
+
+.style-commentaire {
+    width: 100%;
+    height: 41px;
+    margin-bottom: 0px;
+    border: 1px solid  ;
+}
+
+.partie3{
+    background-color: white;
+    border-radius: 30px;
+    border-top-left-radius: 0px; 
+    box-shadow: 0px 2px 6px 0px;
+}
+
+.partie3 .column1{
+    background-color: #1090CB;
+    text-align: center;
+    padding-bottom: 5px;
+    border-top-right-radius: 30px;
+    color:white;
+}
+
+
+.partie3Lien1, .partie3Lien2{
+    display: flex;
+    justify-content: space-around;
+}
+
+.partie3Lien1 a{
+    text-decoration: none;
+    color: black;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.partie3Lien1 .twitter a:hover{
+    color:#1090CB;
+}
+
+.partie3Lien1 .facebook a:hover{
+    color:blue;
+}
+
+.partie3Lien2 a{
+    text-decoration: none;
+    color: black;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.partie3Lien2 .youtube a:hover{
+    color: red;
+}
+
+.partie3Lien2 .snapchat a:hover{
+    color: yellow;
+}
+
+.logo{
+    color: #1090CB;
+    font-weight: 500;
+}
+
+.user{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* align-content: center; */
+}
+
+.userpartie2 a{
+    text-decoration: none;
+    color: #1090CB;
+    padding-right: 4px;
+}
+
+.userpartie2 a:hover{
+    color: #1090CB;
+    font-weight: 500;
+}
+
+/*  ___________________________________ */
+.top {
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+}

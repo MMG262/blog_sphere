@@ -1,0 +1,31 @@
+.navbar-toggler{
+    background-color: #1090CB;
+}
+
+.navbar-brand span{
+    font-size: 30px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color:#1090CB;
+}
+
+#navbarSupportedContent{
+    display: flex;
+    justify-content: right;
+}
+
+.navbar-nav li {
+    padding-left: 45px;
+}
+
+
+
+.nav-item i {
+    color: #1090CB;
+}
+
+.nav-item span:hover{
+    font-size: 15px;
+    color: #1090CB;
+} 
+
+

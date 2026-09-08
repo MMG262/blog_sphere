@@ -1,0 +1,28 @@
+# Environnement virtuel Python
+venv/
+.venv/
+
+# Secrets locaux
+.env
+
+# Base de données locale
+Blog/db.sqlite3
+
+# Médias uploadés
+Blog/media/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Ancien fichier de test non utilisé par l'app (upload_to réel = Blog/media/)
+Blog/article_images/
+
+# Python
+__pycache__/
+*.pyc
+
+# Éditeurs / OS
+.vscode/
+.idea/
+.DS_Store

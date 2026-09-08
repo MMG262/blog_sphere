@@ -1,0 +1,152 @@
+    {% extends 'gestion_blog/base.html' %}
+    {% load static %}
+    {% block contentlink %}
+    <title>Home User</title>
+    <link rel="stylesheet" href="{% static 'css/homeUser.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">   
+    {% endblock %}
+        {% block content %}
+        <div class="containers">
+        <div class="container">
+            <div class="row pt-4">
+                <div class="col-md-3 mb-5 top">
+                    <div class="partie1">
+                        <div class="column">
+                            <div class="column1">
+                                <h2 class="my-0">Hello</h2>
+                                <h1>{{user.username}}</h1>
+                            </div>
+                            <div class="column2 ms-2 pt-4" >
+                                <h6>Personal Informations</p>
+                                <hr>
+                                <p><i class="fas fa-user"></i> {{user.first_name}} {{user.last_name}}</p>
+                                <p><i class="fas fa-envelope"></i> {{user.email}}</p>
+                                <a href="{% url 'updateUser' pk=request.user.id %}"><i class="fas fa-edit"></i> Edit</a>
+                            </div>
+                            <div class="column3 ms-2 pt-3 pb-3">
+                                <h6>My Articles</h6>
+                                <hr>
+                                <p><a href="{% url 'createarticle' %}"><i class="fas fa-plus-circle"></i> New</a></p>
+                                <p><a href="{% url 'pageUpdateOrDelete' %}"><i class="fas fa-edit"></i> Edit</a></p>
+                                <p><a href="{% url 'pageUpdateOrDelete' %}"><i class="fas fa-trash-alt"></i> Delete</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-5" >
+                    {% for article in articles|dictsortreversed:"publication_date" %}
+                    <div class="partie2 px-4 pb-3 mb-4">
+                        <div class="ligne pt-3">
+                            <div class="ligne1">
+                                <p><i class="fas fa-user"></i> {{article.author}}</p>
+                            </div>
+                            <div class="ligne2">
+                                {% load i18n %}
+                                    {% load tz %}
+                                {% language 'fr' %}
+                                <p>{{article.publication_date|date:"d-M-Y à H:i"}} <i class="fas fa-calendar-alt"></i></p>
+                                {% endlanguage %}
+                            </div>
+                        </div>
+                        <div class="consulter">
+                            <h5>{{article.title}}</h5>
+                            <a href="{% url 'commentCreate' article_id=article.id %}">To consult <i class="fas fa-eye"></i></a>
+                        </div>
+                        <p>{{article.content}}</p>
+                        <div class="ligneimage mb-2">
+                        {% if article.Image_Or_Video %}
+                            {% if ".mp4" in article.Image_Or_Video.url  %}
+                                <video width="300px" height="300px" controls>
+                                    <source src="{{ article.Image_Or_Video.url }}" type="video/mp4">
+                                </video>
+                            {% else %}
+                                <img width="400px" height="300px" src="{{article.Image_Or_Video.url}}" alt="Featured Image">    
+                            {% endif %}
+                        {% endif %}
+                        </div>
+                        <form method="post" action="{% url 'commentCreate' article_id=article.id %}">
+                            {% csrf_token %}
+                            {{ comment_form.as_p }}
+                            <div class="commentsend ">
+                                <input type="hidden" name="article_id" value="{{ article.id }}"> 
+                                <div class="bouton mt-0">                
+                                    <button type="submit">Send</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="col-md-3 mb-4 ">
+                    <div class="partie3 ">
+                        <div class="column">
+                            <div class="column1">
+                                <h2 class="my-0 py-2 px-1">Latest Publications</h2>
+                            </div>
+                            <div class="column2 ms-2 pt-4" >
+                                {% for article in articles|dictsortreversed:"publication_date" %}
+                                    {% if article.author == request.user and article.author != none %}
+                                        <div class="user mx-2 mb-2">
+                                            <div class=" userpartie1">
+                                                <p class="my-0"><strong>{{article.title}}</strong></p>
+                                                {% language 'fr' %}
+                                                <p>{{article.publication_date|date:"d,M à H:i "}}</p>
+                                                {% endlanguage %}                 
+                                            </div>
+                                            <div class="userpartie2">
+                                                <a href="{% url 'commentCreate' article_id=article.id %}">See <i class="fas fa-eye"></i></a>   
+                                            </div>
+                                        </div>
+                                    {% endif %}        
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="partie3 top mt-4">
+                        <div class="column">
+                            <div class="column1">
+                                <h2 class="my-0 py-2">About us</h2>
+                            </div>
+                            <div class="column2 ms-2 pt-4" >
+                                <p><span class="logo">Logo</span> est une plateforme de blog en ligne conçue pour 
+                                    créer, publier et gérer facilement 
+                                    des articles.<br>
+                                    Elle offre un moyen convivial de créer et de publier du contenu en 
+                                    ligne. Les blogueurs peuvent <span class="logo">rédiger des articles, ajouter des 
+                                    médias</span> tels que des images et des vidéos, et <span class="logo">partager leurs idées.</span>
+                                </p>
+                                
+                                <h4>Contact Us</h4>
+                                <hr>
+                                <div class="partie3Lien">
+                                    <div class="partie3Lien1">
+                                        <p class="facebook"><a href="#">
+                                            <i class="fab fa-facebook"></i> Facebook
+                                        </a></p>
+                                        <p class="twitter"><a  href="#">
+                                            <i class="fab fa-twitter"></i> Twitter
+                                        </a></p>
+                                    </div>
+                                    <div class="partie3Lien2">
+                                        <p class="youtube"><a href="#">
+                                            <i class="fab fa-youtube"></i> YouTube
+                                        </a></p>
+                                        <p class="snapchat"><a href="#">
+                                            <i class="fab fa-snapchat"></i> Snapchat
+                                        </a></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </di>
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+

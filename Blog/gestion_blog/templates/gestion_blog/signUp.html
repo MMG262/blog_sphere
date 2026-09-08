@@ -1,0 +1,111 @@
+<!-- signUp.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription — BlogSphere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body>
+    <main class="auth-page">
+        <div class="auth-card auth-card--wide">
+            <div class="auth-brand">
+                <span class="auth-logo"><i class="fa-solid fa-feather-pointed"></i></span>
+                <h1>BlogSphere</h1>
+            </div>
+            <p class="auth-subtitle">Créez votre compte pour commencer à publier.</p>
+
+            {% if form.non_field_errors %}
+            <div class="auth-alert">
+                {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'signup' %}" class="auth-form" novalidate>
+                {% csrf_token %}
+
+                <div class="auth-row">
+                    <div class="auth-field">
+                        <label for="{{ form.first_name.id_for_label }}">Prénom</label>
+                        <div class="auth-input">
+                            <i class="fa-solid fa-id-card"></i>
+                            {{ form.first_name }}
+                        </div>
+                        {% for error in form.first_name.errors %}<p class="auth-error">{{ error }}</p>{% endfor %}
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="{{ form.last_name.id_for_label }}">Nom</label>
+                        <div class="auth-input">
+                            <i class="fa-solid fa-id-card"></i>
+                            {{ form.last_name }}
+                        </div>
+                        {% for error in form.last_name.errors %}<p class="auth-error">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="{{ form.username.id_for_label }}">Nom d'utilisateur</label>
+                    <div class="auth-input">
+                        <i class="fa-solid fa-user"></i>
+                        {{ form.username }}
+                    </div>
+                    {% for error in form.username.errors %}<p class="auth-error">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div class="auth-field">
+                    <label for="{{ form.email.id_for_label }}">Adresse email</label>
+                    <div class="auth-input">
+                        <i class="fa-solid fa-envelope"></i>
+                        {{ form.email }}
+                    </div>
+                    {% for error in form.email.errors %}<p class="auth-error">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div class="auth-row">
+                    <div class="auth-field">
+                        <label for="{{ form.password1.id_for_label }}">Mot de passe</label>
+                        <div class="auth-input">
+                            <i class="fa-solid fa-lock"></i>
+                            {{ form.password1 }}
+                            <button type="button" class="auth-toggle" data-target="{{ form.password1.id_for_label }}" aria-label="Afficher le mot de passe">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        {% for error in form.password1.errors %}<p class="auth-error">{{ error }}</p>{% endfor %}
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="{{ form.password2.id_for_label }}">Confirmer</label>
+                        <div class="auth-input">
+                            <i class="fa-solid fa-lock"></i>
+                            {{ form.password2 }}
+                            <button type="button" class="auth-toggle" data-target="{{ form.password2.id_for_label }}" aria-label="Afficher le mot de passe">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        {% for error in form.password2.errors %}<p class="auth-error">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+
+                {% if form.password1.help_text %}
+                <ul class="auth-hint">
+                    <li>Au moins 8 caractères, ni trop simple ni uniquement numérique.</li>
+                </ul>
+                {% endif %}
+
+                <button type="submit" class="auth-submit">Créer mon compte</button>
+            </form>
+
+            <p class="auth-switch">Déjà inscrit ? <a href="{% url 'login' %}">Se connecter</a></p>
+        </div>
+    </main>
+    <script src="{% static 'js/auth.js' %}"></script>
+</body>
+</html>

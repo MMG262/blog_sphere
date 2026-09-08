@@ -1,0 +1,43 @@
+{% load static %}
+
+<html>
+    <head>
+    {% block contentlink %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid px-5">
+              <a class="navbar-brand" href="#"><span>Logo</span></a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ">
+                  <li class="nav-item ">
+                    <a class="nav-link active" aria-current="page" href="{% url 'homeUser' %}">
+                        <i class="fas fa-home"></i> <span class="home">Home</span></a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{% url 'createarticle' %}">
+                        <i class="fas fa-plus-circle"></i> <span class="poster">To Post</span></a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{% url 'pageUpdateOrDelete' %}">
+                        <i class="fas fa-edit"></i> <span class="editer">Edit</span></a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{% url 'updateUser' pk=request.user.id %}">
+                        <i class="fas fa-user"></i> <span class="profil">Profile</span></a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{% url 'deconnexion' %}">
+                        <i class="fas fa-sign-out-alt"></i> <span>Sign Out</span></a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+          {% block content %}{% endblock %}
+    </body>
+</html>

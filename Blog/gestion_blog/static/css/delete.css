@@ -1,0 +1,60 @@
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1090CB;
+}
+
+.delete{
+    display: flex;
+    justify-content: center;
+}
+
+.formDelete{
+    background-color:rgb(236, 237, 228);
+    padding: 50px 70px 50px 70px;
+    padding-top: 20px;
+    box-shadow: 0px 2px 6px 1px;
+    border-radius: 20px;
+
+}
+
+.formDelete h1{
+    color: #1090CB;
+    padding-bottom: 20px;
+}
+
+.supprimer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.supprimer button{
+    font-size: 20px;
+    border-radius: 10px;
+    border: solid 1px ;
+    padding: 5px 13px 4px 13px;
+ }
+
+.supprimer button:hover{
+    background-color: red;
+    color: white;
+}
+
+.supprimer a{
+    text-decoration: none;
+    color: #1090CB;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.supprimer a:hover{
+    color: white;
+    background-color: #1090CB;
+    padding: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 5px;
+    font-weight: bold;
+}
