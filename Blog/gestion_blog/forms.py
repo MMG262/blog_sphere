@@ -97,17 +97,34 @@ class ChampsUpdateArticle(forms.ModelForm):
         }
 
 class ChampsUpdateUser(forms.ModelForm):
+    # Champ volontairement hors Meta.fields : lié directement au modèle, il
+    # écrasait le hash en base par le texte saisi et était obligatoire à
+    # chaque modification du profil. Ici il est optionnel et validé par les
+    # mêmes règles que l'inscription (AUTH_PASSWORD_VALIDATORS).
+    password = forms.CharField(
+        label='Nouveau mot de passe',
+        required=False,
+        strip=False,
+        widget=forms.PasswordInput(attrs={'class': 'style-commentaire', 'autocomplete': 'new-password'}),
+        help_text='Laisser vide pour conserver le mot de passe actuel.',
+    )
+
     class Meta:
         model=User
-        fields=['first_name','last_name','username','email','password']
+        fields=['first_name','last_name','username','email']
 
         widgets ={
         'first_name': forms.TextInput(attrs={'class': 'style-commentaire'}),
-        'last_name': forms.TextInput(attrs={'class': 'style-commentaire'}),   
-        'username': forms.TextInput(attrs={'class': 'style-commentaire'}),   
-        'email': forms.TextInput(attrs={'class': 'style-commentaire'}),   
-        'password': forms.PasswordInput(attrs={'class': 'style-commentaire'}),   
+        'last_name': forms.TextInput(attrs={'class': 'style-commentaire'}),
+        'username': forms.TextInput(attrs={'class': 'style-commentaire'}),
+        'email': forms.EmailInput(attrs={'class': 'style-commentaire'}),
         }
+
+    def clean_password(self):
+        password = self.cleaned_data.get('password')
+        if password:
+            password_validation.validate_password(password, self.instance)
+        return password
 
 
 

@@ -31,8 +31,12 @@
                         <i class="fas fa-user"></i> <span class="profil">Profile</span></a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="{% url 'deconnexion' %}">
-                        <i class="fas fa-sign-out-alt"></i> <span>Sign Out</span></a>
+                    <!-- Depuis Django 5, la déconnexion doit se faire en POST (protégé par CSRF). -->
+                    <form method="post" action="{% url 'deconnexion' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link active">
+                            <i class="fas fa-sign-out-alt"></i> <span>Sign Out</span></button>
+                    </form>
                   </li>
                 </ul>
               </div>

@@ -23,6 +23,11 @@
     color: #1090CB;
 }
 
+.logout-form button{
+    background: none;
+    border: none;
+}
+
 .nav-item span:hover{
     font-size: 15px;
     color: #1090CB;

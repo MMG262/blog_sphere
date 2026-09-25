@@ -1,5 +1,5 @@
 from django.forms import BaseModelForm
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.http import HttpResponse
 from django.urls import reverse_lazy
 from django.views.generic.edit import CreateView
@@ -16,7 +16,11 @@ from django.shortcuts import render
 
 
 def index(request):
-    return render(request,'gestion_blog/login.html')
+    # Rendre login.html directement affichait la page sans formulaire :
+    # on redirige vers la vraie vue (ou l'accueil si déjà connecté).
+    if request.user.is_authenticated:
+        return redirect('homeUser')
+    return redirect('login')
 # Create your views here.
 
 # Cette classe permet l'inscription d'un utilisateur en utilisant le
@@ -121,8 +125,9 @@ class UpdateUser(LoginRequiredMixin, UpdateView):
         # set_password et on l'enregitre.
         if password:
             user.set_password(password)
-            update_session_auth_hash(self.request, user)  # Garantit que l'utilisateur reste connecté
         user.save()
+        if password:
+            update_session_auth_hash(self.request, user)  # Garantit que l'utilisateur reste connecté
 
         return super().form_valid(form)
 
@@ -153,7 +158,9 @@ class CommentCreateView(LoginRequiredMixin, CreateView, ListView):
         form.instance.user_id = self.request.user.id
 
         # Le dictionnaire kwargs contient les valeurs des paramètres de l'URL.
-        form.instance.article_id = self.kwargs['article_id']
+        # get_object_or_404 renvoie une 404 propre si l'article n'existe pas
+        # (au lieu d'une erreur 500 d'intégrité en base).
+        form.instance.article = get_object_or_404(Articles, pk=self.kwargs['article_id'])
         return super().form_valid(form)
 
     def get_success_url(self):
